@@ -1,0 +1,38 @@
+Node v24.14.0 ffmpeg version git-2020-05-10-fc99a24
+PASS MJPEG 960x540 24fps frames=192 | PCM16 mono 48000Hz samples=384000
+radii frames 47..49: 101, 104, 103
+PASS MJPEG 960x540 24fps frames=192 | PCM16 mono 48000Hz samples=384000
+radii frames 47..49: 84, 84, 84
+PASS 384000 aligned samples | peak residual (PCM units): kick 0.998377 piano+shaker 0.500000
+Frame 48 {"beat":5,"frame":48,"radius":104,"level":0.06787944748114756,"rms":0.21429233723522909}
+level 0.06736383555079066 0.07024265378245399
+radius 104 104
+rms 0.21302302941009452 0.21624728239185187
+Frame 48 {"beat":5,"frame":48,"radius":84,"level":0.0029644949242867433,"rms":0.13380553803159134}
+level 0.00023262904637343828 0.0036497204848172783
+radius 84 84
+rms 0.13346329009097316 0.13380553803159134
+PASS MJPEG 960x540 24fps frames=192 | PCM16 mono 48000Hz samples=384000
+radii frames 47..49: 101, 104, 103
+PASS mix 1 peak residual (PCM units) 0.499996
+PASS MJPEG 960x540 24fps frames=192 | PCM16 mono 48000Hz samples=384000
+radii frames 47..49: 84, 84, 84
+PASS mix 2 peak residual (PCM units) 0.499997
+PASS MJPEG 960x540 24fps frames=192 | PCM16 mono 48000Hz samples=384000
+radii frames 47..49: 84, 84, 84
+PASS mix 4 peak residual (PCM units) 0.499997
+PASS MJPEG 960x540 24fps frames=192 | PCM16 mono 48000Hz samples=384000
+radii frames 47..49: 101, 104, 103
+PASS mix 3 peak residual (PCM units) 0.499997
+PASS MJPEG 960x540 24fps frames=192 | PCM16 mono 48000Hz samples=384000
+radii frames 47..49: 101, 104, 103
+PASS mix 5 peak residual (PCM units) 0.499998
+PASS 7 track combinations with audio, frame counts and disc radii
+REJECTED audio one frame early
+REJECTED audio one frame late
+REJECTED video one frame early
+REJECTED muted audio with full moon
+REJECTED full audio on muted export
+REJECTED muted entire mix
+REJECTED both backing tracks shifted, kick on time
+PASS 16 beat windows, 192 frames per file, 7 negative controls.

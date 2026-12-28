@@ -1,0 +1,12 @@
+Edge 159.0.4402.78 offline / local files / fresh copy / 32 score rows
+390 PASS controls, track isolation, freeze 700ms, resume, empty guard, reset, bounds, replay
+1280 PASS controls, track isolation, freeze 700ms, resume, empty guard, reset, bounds, replay
+PASS download full retained frame 48 radius 104.0
+PASS download no-kick retained frame 48 radius 84.0
+PASS empty guard -> download mask 1
+PASS empty guard -> download mask 2
+PASS empty guard -> download mask 4
+PASS empty guard -> download mask 3
+PASS empty guard -> download mask 5
+PASS seven distinct filenames
+PASS local SVG, no external requests, no page errors
