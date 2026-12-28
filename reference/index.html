@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>夜航 · 节拍预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f0df;color:#152d33;font:16px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,980px);margin:2vh auto}header,.bar,section,.tracks,.row,.caption,button{display:flex;align-items:center}header,section,.caption{justify-content:space-between}header{padding:8px 0 16px}h1{font:700 36px/1.2 SimSun,serif;letter-spacing:6px;margin:0}button{min-height:40px;background:none;border:0;padding:0 10px;gap:8px;justify-content:center;font:inherit;cursor:pointer;color:inherit}button:hover{color:#ac4326}button:disabled{opacity:.5;cursor:wait}button:focus-visible,input:focus-visible{outline:3px solid #ef7952}svg{width:19px;height:19px}
+#save{background:#16363d;color:#fff1d4;padding:0 19px;font-size:15px}#save:hover{background:#9b3d26}canvas{display:block;width:100%;height:auto}#play{min-width:46px}input{flex:1;min-width:1px;accent-color:#af3923;cursor:pointer;height:30px}
+.bar{gap:15px;padding:12px 0;border-bottom:1px solid #b4b6a6}.tracks{gap:14px}.tracks label{display:flex;align-items:center;gap:5px;cursor:pointer}.tracks input{width:17px;margin:0}section{padding:14px 0 4px}#read{color:#38525a;font-size:15px}.caption{color:#486265;font-size:14px}#msg{font-size:14px;color:#953126;min-height:24px}#clock{white-space:nowrap;min-width:102px}
+@media(max-width:650px){main{width:100%;margin:0}header,section,.caption,.bar,#msg{margin:0 4%}header{padding:18px 0}h1{font-size:30px}.bar{gap:6px}button{padding:0 4px;font-size:14px}#play{min-width:32px}.tracks{gap:12px}section{align-items:start;flex-direction:column;gap:14px}.caption{font-size:13px;padding-top:6px}#save{padding:0 12px}#clock{font-size:14px;min-width:92px}}
+button:disabled{cursor:default}
+#prev,#next{width:35px;flex:none;padding:0}
+#play{min-width:35px}
+#play svg{width:24px;height:24px}
+#scrub{margin:0 6px}#msg{padding-top:8px}#clock{min-width:110px}
+#film{background:#061d32}
+.tracks label{min-height:38px}
+#save:disabled{opacity:.82}
+@media(max-width:650px){#prev,#next,#play{min-width:27px;width:27px}.bar{gap:3px}#clock{min-width:88px;font-size:13px}#scrub{margin:0 2px}section{gap:4px;padding:6px 0}.tracks{gap:18px}#read{font-size:14px}}
+body{background:#0c1016;color:#f8efe1}
+main{width:min(94%,1280px,calc((100svh - 218px)*1.77778));min-width:min(94%,670px);margin:0 auto}
+header{padding:16px 0 13px}
+h1{font:500 35px/1.2 "STSong","SimSun",serif;letter-spacing:.22em}
+#save{border-radius:3px;background:#edd0a2;color:#1b1611;font-weight:600;font-size:14px;min-height:36px}
+#save:hover{background:#ffecd0;color:#1b1611}
+.bar{border-color:#2c3441;padding:9px 0;gap:8px}
+#clock,#read,.caption{font-family:Consolas,"Microsoft YaHei UI",monospace}
+#clock{font-size:14px;color:#f0dabd}
+#msg{color:#ffc789}
+button:hover{color:#ffbb65}
+#read,.caption{color:#b8c5d2}
+#scrub{margin:0 11px}input{accent-color:#eeb56e}
+.tracks{gap:25px}section{padding:7px 0}
+#film{box-shadow:0 6px 22px #0002}
+@media(max-width:650px){main{width:100%}h1{font-size:28px}header{padding:12px 0}.bar{gap:4px}#clock{font-size:12px}#scrub{margin:0 3px}.tracks{gap:22px}#save{min-height:33px;padding:0 10px;font-size:13px}}
+</style></head><body>
+<main><header><h1>夜航</h1><button id="save" title="从第 0 帧导出完整的 8 秒 AVI"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>导出有声视频</button></header>
+<canvas id="film" width="1920" height="1080" aria-label="夜海里一艘帆船随浪起伏，低鼓带动月盘，琴声带动海浪，沙锤点亮星光"></canvas>
+<div class="bar"><button id="prev" aria-label="上一帧" title="上一帧"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h2v16H4zM20 4v16L8 12z"/></svg></button><button id="play" aria-label="播放"><svg viewBox="0 0 24 24" fill="currentColor"><path id="glyph" d="M4 2v20l17-10Z"/></svg></button><button id="next" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 4h2v16h-2zM4 4v16l12-8z"/></svg></button><span id="clock"></span><input type="range" min="0" max="191" step="1" value="48" aria-label="逐帧预览" id="scrub"><button id="reset">复位</button></div>
+<section><div class="tracks"><label><input title="控制鼓声与月盘脉冲" id="kick" type="checkbox" checked>低鼓</label><label><input title="控制琴声与浪高" id="keys" type="checkbox" checked>电琴</label><label><input title="控制沙锤和闪光" id="hat" type="checkbox" checked>沙锤</label></div><span id="read"></span></section>
+<div class="caption"><span>120 BPM</span><span>导出　960 × 540　24 fps　AVI</span></div><div id="msg" role="status"></div></main>
+<script src="music.js"></script>
+<script src="sets.js"></script>
+<script src="rig.js"></script>
+<script src="scene.js"></script>
+<script src="avi.js"></script>
+<script src="player.js"></script>
+</body></html>
